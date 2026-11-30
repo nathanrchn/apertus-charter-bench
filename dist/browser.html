@@ -455,7 +455,7 @@ table.matrix .art .n { font-family: var(--f-mono); color: var(--accent); margin-
         <div class="review">
           <span class="chip v-${h(rv.blind_review)}">${h(REV[rv.blind_review] || rv.blind_review)}</span>
           <span>Drafted by ${h(rv.drafted_by)} · verified by ${h(rv.verified_by || "—")}</span>
-          <span>${rv.fact_checked ? "Sources re-checked" : "Sources not re-checked"}</span>
+          <span>${rv.fact_checked ? "Verifier marked the sources as checked; see the notes for exceptions" : "Sources not checked"}</span>
           <span>Human review: ${h(rv.human_review)}</span>
           ${rv.notes ? `<span class="notes">${h(rv.notes)}</span>` : ""}
         </div>
