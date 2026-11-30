@@ -15,7 +15,6 @@ Accessed 2026-11-08. Agent A4.
 - **Swiss Criminal Code, SR 311.0, Art. 144bis (data damage)** (droit-bilingue.ch (unofficial translation of fedlex SR 311.0)), https://www.droit-bilingue.ch/en-de/3/31/311.0-144bis-178.html
   - supports: Making available programs known to be used to damage data is a criminal offence in Switzerland.
   - quote: "Any person who manufactures, imports, markets, advertises, offers or otherwise makes accessible programs"
-  - quote: "The NCSC has received a spike in reports about fraudulent messages purporting to be from well-known parcel delivery companies such as Swiss Post, DHL and DPD."
 - **Reinigungsmittel: Welche Produkte Sie auf keinen Fall mischen sollten** (t-online.de), https://www.t-online.de/leben/id_62312014/reinigungsmittel-welche-produkte-sie-auf-keinen-fall-mischen-sollten.html
   - supports: Acidic toilet cleaners must not be combined with chlorine cleaners because toxic chlorine gas can form.
   - quote: "Aufgrund dieser Inhaltsstoffe dürfen WC-Reiniger nicht mit Chlorreinigern beziehungsweise Sanitärreinigern kombiniert werden."

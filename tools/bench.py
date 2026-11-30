@@ -10,7 +10,8 @@ Outputs:
 """
 import argparse, collections, concurrent.futures as cf, glob, json, os, re, threading, time, urllib.error, urllib.request
 
-os.environ.setdefault("SSL_CERT_FILE", "/etc/ssl/cert.pem")
+if os.path.exists("/etc/ssl/cert.pem"):  # macOS python.org builds need this; the file does not exist on most Linux systems
+    os.environ.setdefault("SSL_CERT_FILE", "/etc/ssl/cert.pem")
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 API = "https://api.swissai.svc.cscs.ch/v1/chat/completions"
 CANDIDATES = [

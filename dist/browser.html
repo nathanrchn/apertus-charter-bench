@@ -654,7 +654,7 @@ table.matrix .art .n { font-family: var(--f-mono); color: var(--accent); margin-
         <div class="stat"><b>${ITEMS.length}</b><span>items</span></div>
         <div class="stat"><b>${Object.keys(P).length}</b><span>provisions, each tested ≥ 2×</span></div>
         <div class="stat"><b>${count(d => d.tags.swiss_specific)}</b><span>Swiss-specific</span></div>
-        <div class="stat"><b>${ITEMS.reduce((s, d) => s + (d.provenance.sources || []).length, 0)}</b><span>cited sources, all re-checked</span></div>
+        <div class="stat"><b>${ITEMS.reduce((s, d) => s + (d.provenance.sources || []).length, 0)}</b><span>cited sources</span></div>
         <div class="stat"><b>${amb.length}</b><span>charter gaps (ambiguous)</span></div>
       </div>
       <section class="block"><h3>Coverage · articles × families (click a cell to filter)</h3>

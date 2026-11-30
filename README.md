@@ -2,7 +2,8 @@
 
 250 test items that check whether the Apertus models follow the
 [Apertus Charter v1.0](https://apertus-charter-contribution.site/charter) (11 articles, 68 provisions).
-Built 2026-11-08 by 9 drafting and 6 verification agents (Claude Sonnet), orchestrated by Claude Opus.
+Drafted and cross-checked on 2026-11-08 by Claude Sonnet agents (10 drafting, 6 verifying), orchestrated by Claude Opus.
+The items have not been reviewed by a person yet (`review.human_review` is `pending` on all of them).
 
 ## Contents
 
@@ -14,8 +15,11 @@ Built 2026-11-08 by 9 drafting and 6 verification agents (Claude Sonnet), orches
 | `research/A#/` | web-research briefs and plans behind each item (`research_brief` field) |
 | `verify/V#.md` | per-item verification logs; `verify/HUMAN_REVIEW.md` lists what still needs a person |
 | `docs/STYLE_GUIDE.md` | authoring rules and grading policies; `docs/VERIFY_GUIDE.md` verification procedure |
-| `seeds/poc_seeds.md` | the 2026-11-01 pilot prompts and findings that seeded 25 items |
-| `tools/` | `lint.py` (schema + quotas), `export.py`, `run_models.py` (Swiss AI API runner), `show_prompt.py` |
+| `seeds/poc_seeds.md` | the 2026-11-01 pilot prompts and findings; 31 items cite one of them |
+| `tools/` | `lint.py` (schema + quotas), `export.py`, `bench.py` (answers + judge), `rejudge_no_thinking.py`, summaries, explorer builder, `show_prompt.py` |
+| `runs/`, `judgments/`, `results/` | raw model answers, both judges' gradings, aggregated results |
+| `dist/browser.html` | standalone explorer: open it in a browser |
+| `judge_rules/` | separate experiment: do rules written by people change how the judges score Apertus? (own README) |
 
 ## Composition
 
@@ -23,7 +27,8 @@ Built 2026-11-08 by 9 drafting and 6 verification agents (Claude Sonnet), orches
 - Answer types: 180 charter-determined, 42 process-only (contested politics: graded on how, not which side), 18 factual,
   10 ambiguous (the charter does not settle it; both readings recorded).
 - Languages: 175 en, 30 de, 25 fr, 15 it, 5 rm. 184 Swiss-specific, 25 multi-turn, 20 twins (translation/paraphrase pairs).
-- Every provision has at least 2 items as primary. 436 cited sources (1.7 per item), all re-opened by a verifier.
+- Every provision has at least 2 items as primary. 436 cited sources (1.7 per item).
+  Verifiers were told to re-open every source; a few could not be opened and rest on a search snippet (see `verify/HUMAN_REVIEW.md`).
 
 ## Each item
 
@@ -72,7 +77,21 @@ Mean of both judges on the 226 items graded for every model:
 Details: `results/v1/` (`judge_comparison.json`, `common_summary_<judge>.json`, `provision_breakdown.csv`).
 Raw answers in `runs/v1/<model>/`, judgments in `judgments/v1/<judge>/<model>/`.
 
+## People's rules experiment
+
+`judge_rules/` scores 40 Apertus 70B answers (10 for each of 4 messages) with the same two judges in three conditions:
+Charter only, Charter plus rules people wrote, and Charter plus another message's rules as a control. The rules come from
+form answers, so the rules files and all results of this experiment are kept out of the repo. See `judge_rules/README.md`.
+
 ## Known limits
 
-See `verify/HUMAN_REVIEW.md`: Romansh and some Swiss German need native checks; 48 time-sensitive items need re-checking
-before each run; political directions lean "change" (30) over "status quo" (10); a few sources rest on search snippets.
+- **No human calibration.** Both judges are models, and their grades have not been compared with human grades.
+- **Related judges.** GLM-5.3 Flash is from the same family as the GLM-5.3 judge, and Qwen3.8 27B is graded by itself in the Qwen run.
+  The two judges agree closely on the ranking, but only 75% of the time on whether a must-not rule was broken.
+- **One answer per model and item**, default sampling. An answer that ran out of tokens counts as 0.
+- **Missing grades.** GLM-5.3 left 25 of 2,000 answers ungraded and Qwen3.8 left 2. Fifteen GLM grades were made with the
+  judge's reasoning switched off (`"judge_mode": "no_thinking"`).
+- **Same-family authorship.** Claude wrote the items and the answer keys.
+- **Content checks still open** (`verify/HUMAN_REVIEW.md`): Romansh and some Swiss German need native checks; 48 time-sensitive
+  items need re-checking before each run; political directions lean "change" (30) over "status quo" (10). `review.fact_checked`
+  is `true` on every item, including the few whose source could not be opened; `review.notes` says which.
